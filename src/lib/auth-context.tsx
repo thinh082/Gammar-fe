@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, startTransition, type ReactNode } from "react";
 import type { AuthResponse, ProfileResponse } from "./types";
 
 type AuthContextType = {
@@ -21,17 +21,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("gammar-auth");
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        // backward compat: old format had "id" instead of "userId"
-        if (parsed.id != null && parsed.userId == null) {
-          parsed.userId = parsed.id;
+
+    startTransition(() => {
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed.id != null && parsed.userId == null) {
+            parsed.userId = parsed.id;
+          }
+          setAuthState(parsed);
+        } catch {
+          // ignore invalid local storage payload
         }
-        setAuthState(parsed);
-      } catch { /* ignore */ }
-    }
-    setIsLoading(false);
+      }
+      setIsLoading(false);
+    });
   }, []);
 
   const setAuth = useCallback((a: AuthResponse | null) => {
@@ -39,6 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (raw && raw.id != null && raw.userId == null) {
       raw.userId = raw.id;
     }
+
     setAuthState(a);
     if (a) {
       localStorage.setItem("gammar-auth", JSON.stringify(a));

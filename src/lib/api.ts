@@ -1,103 +1,63 @@
-export type LoginRequest = {
-  email: string;
-  password: string;
-};
+export type {
+  LoginRequest,
+  RegisterRequest,
+  UpdateProfileRequest,
+  AuthResponse,
+  ProfileResponse,
+  ProfileCharacterDto,
+  ProfileDetailResponse,
+  ProductCategoryResponse,
+  CourseListItemResponse,
+  CourseDetailResponse,
+  CourseLessonItemResponse,
+  LessonVideoResponse,
+  LessonTextResponse,
+  LessonQuizOptionResponse,
+  LessonQuizQuestionResponse,
+  LessonQuizResponse,
+  LessonDetailResponse,
+  UserCourseResponse,
+  UserLessonProgressResponse,
+  UserCourseLessonProgressSummaryResponse,
+  CourseFilters,
+  CreateCourseOrderPaymentRequest,
+  CreateCourseOrderPaymentResponse,
+  CourseOrderStatusResponse,
+  AssignUserCourseRequest,
+  UpdateUserCourseProgressRequest,
+  UpdateUserLessonProgressRequest,
+  UpdateUserLessonProgressResponse,
+  VocabularyResponse,
+  UserFavoriteVocabularyResponse,
+  VocabularyFilters,
+  AssignUserFavoriteVocabularyRequest,
+  SubmitLessonQuizAnswerRequest,
+  SubmitLessonQuizRequest,
+  QuizSubmissionQuestionResultResponse,
+  QuizSubmissionResultResponse,
+  LessonDiscussionAuthorResponse,
+  LessonDiscussionItemResponse,
+  CreateLessonDiscussionRequest,
+  ToggleLessonDiscussionLikeRequest,
+  LessonDiscussionLikeResponse,
+  UserProgressDetailResponse,
+} from "@/shared/types/api";
 
-export type RegisterRequest = {
-  email: string;
-  password: string;
-  fullName?: string;
-};
-
-export type UpdateProfileRequest = {
-  fullName?: string;
-  avatarUrl?: string;
-  bio?: string;
-  birthday?: string | null;
-  gender?: string;
-  location?: string;
-  profileCharacterId?: string;
-};
-
-export type AuthResponse = {
-  userId: string;
-  email: string;
-  fullName?: string | null;
-  profileId?: string | null;
-  token?: string | null;
-};
-
-export type ProfileResponse = {
-  id: string;
-  userId: string;
-  profileCharacterId: string;
-  fullName?: string | null;
-  avatarUrl?: string | null;
-  bio?: string | null;
-  birthday?: string | null;
-  gender?: string | null;
-  location?: string | null;
-};
-
-export type ProfileCharacterDto = {
-  id: string;
-  name: string;
-  prompt: string;
-  description?: string | null;
-};
-
-export type ProfileDetailResponse = ProfileResponse & {
-  character: ProfileCharacterDto;
-};
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://localhost:7170";
-
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-
-  if (!response.ok) {
-    const message = await response.text();
-    throw new Error(message || "Request failed");
-  }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return response.json() as Promise<T>;
-}
-
-export function login(data: LoginRequest) {
-  return request<AuthResponse>("/api/users/login", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
-}
-
-export function register(data: RegisterRequest) {
-  return request<AuthResponse>("/api/users/register", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
-}
-
-export function getProfile(userId: string) {
-  return request<ProfileDetailResponse>(`/api/users/${userId}/profile`);
-}
-
-export function getCharacters() {
-  return request<ProfileCharacterDto[]>("/api/profilecharacters");
-}
-
-export function updateProfile(userId: string, data: UpdateProfileRequest) {
-  return request<ProfileResponse>(`/api/users/${userId}/profile`, {
-    method: "PUT",
-    body: JSON.stringify(data),
-  });
-}
+export { login, register, forgotPassword } from "@/services/api/auth";
+export { getProfile, updateProfile, uploadProfileAvatar, getUserProgress, changePassword } from "@/services/api/users";
+export { getCharacters } from "@/services/api/profile-characters";
+export { getProductCategories } from "@/services/api/product-categories";
+export { getCourses, getCourseDetail, getCourseLessons, createCourse, updateCourse, deleteCourse } from "@/services/api/courses";
+export { createCourseOrderPayment, getCourseOrderStatus, getUserCourseOrders } from "@/services/api/payments";
+export { getLessonDetail } from "@/services/api/lessons";
+export { getUserCourses, getUserCourseDetail, assignUserCourse, updateUserCourseProgress } from "@/services/api/user-courses";
+export { getUserCourseLessonProgressSummary, updateUserLessonProgress } from "@/services/api/user-lesson-progress";
+export { getVocabularies, getVocabularyDetail, getFavoriteVocabularies, addFavoriteVocabulary, removeFavoriteVocabulary } from "@/services/api/vocabularies";
+export { submitLessonQuiz } from "@/services/api/lesson-quiz-attempts";
+export {
+  getLessonDiscussions,
+  createLessonDiscussion,
+  createLessonDiscussionReply,
+  likeLessonDiscussion,
+  unlikeLessonDiscussion,
+} from "@/services/api/lesson-discussions";

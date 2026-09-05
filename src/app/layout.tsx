@@ -1,18 +1,8 @@
-﻿import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
-
-const claudeSans = Inter({
-  variable: "--font-claude-sans",
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { FloatingChatbot } from "@/shared/components/ui/FloatingChatbot";
+import { ToastContainer } from "@/shared/components/ui/ToastContainer";
 
 export const metadata: Metadata = {
   title: "Gammar AI - Học tiếng Nhật với AI",
@@ -25,14 +15,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="vi"
-      className={`${claudeSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
+    <html lang="vi" className="h-full antialiased" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="min-h-full bg-[#f3f9fa] text-slate-950" suppressHydrationWarning>
         <AuthProvider>
           {children}
+          <FloatingChatbot />
+          <ToastContainer />
         </AuthProvider>
       </body>
     </html>

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hai-yen",
+    "name": "Hai Yen",
+    "role": "Hoc vien JLPT",
+    "content": "Minh thich nhat la lo trinh tren website rat ro rang, hoc xong phan nao la biet ngay can on gi tiep. Khi luyen voi AI, minh tu tin hon han o phan phan xa va nghe hieu.",
+    "imageKey": "hv1"
+  },
+  {
+    "id": "cortis",
+    "name": "Cortis",
+    "role": "Hoc vien JLPT",
+    "content": "Khoa hoc giup minh hoc deu hon vi moi thu nam tren mot he thong duy nhat. Minh co the mo bai hoc, xem tien do va quay lai on nhanh ma khong bi roi nhu truoc.",
+    "imageKey": "hv2"
+  },
+  {
+    "id": "long-lanh",
+    "name": "Anh",
+    "role": "Hoc vien JLPT",
+    "content": "Minh thich nhat la lo trinh tren website rat ro rang, hoc xong phan nao la biet ngay can on gi tiep. Khi luyen voi AI, minh tu tin hon han o phan phan xa va nghe hieu.",
+    "imageKey": "hv3"
+  }
+]

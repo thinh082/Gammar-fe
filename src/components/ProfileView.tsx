@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { updateProfile } from "@/lib/api";
 import type { ProfileResponse } from "@/lib/types";
-import { Shell } from "@/components/Shell";
+import { Shell } from "@/shared/components/layout/Shell";
+import { showToast } from "@/shared/lib/toast-events";
 
 export function ProfileView({
   userId,
@@ -18,18 +19,25 @@ export function ProfileView({
   const [avatarUrl, setAvatarUrl] = useState(initialProfile?.avatarUrl ?? "");
   const [bio, setBio] = useState(initialProfile?.bio ?? "");
   const [location, setLocation] = useState(initialProfile?.location ?? "");
-  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const save = async () => {
     setLoading(true);
-    setMessage("");
 
     try {
-      await updateProfile(userId, { fullName, avatarUrl, bio, location });
-      setMessage("Đã lưu hồ sơ.");
+      await updateProfile(userId, {
+        fullName,
+        avatarUrl,
+        bio,
+        location,
+        phone: initialProfile?.phone ?? null,
+        gender: initialProfile?.gender ?? undefined,
+        birthday: initialProfile?.birthday ?? null,
+        profileCharacterId: initialProfile?.profileCharacterId,
+      });
+      showToast("success", "Đã lưu hồ sơ");
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Không thể lưu hồ sơ");
+      showToast("error", e instanceof Error ? e.message : "Không thể lưu hồ sơ");
     } finally {
       setLoading(false);
     }
@@ -77,7 +85,6 @@ export function ProfileView({
             placeholder="Địa chỉ"
             className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-100"
           />
-          {message && <p className="text-sm text-slate-600">{message}</p>}
           <button
             type="button"
             onClick={save}
